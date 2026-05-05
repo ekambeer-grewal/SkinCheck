@@ -129,8 +129,14 @@ SkinCheck/
 
 ```bash
 cd backend
-pip install -r requirements.txt
-uvicorn app:app --reload --port 8000
+pip install fastapi
+pip install uvicorn
+pip install torch
+pip install torchvision
+pip install Pillow
+pip install scikit-learn
+pip install joblib
+pip install uvicorn app:app --reload --port 8000
 ```
 
 The API will be running at `http://localhost:8000`  
@@ -231,6 +237,12 @@ All notebooks are designed to run on **Google Colab** with Drive mounted.
 | `preprocessing.ipynb` | Process the images, create embredding for classical models|
 
 ---
+
+# Video of running app: 
+
+https://github.com/user-attachments/assets/cb7f93d0-d1cd-4b7b-99b0-391891f9aaef
+
+
 
 ## Author
 
