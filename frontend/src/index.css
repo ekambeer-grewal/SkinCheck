@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: #e8c14a;
+    --gold-dim: #c9a832;
+    --gold-glow: rgba(232, 193, 74, 0.35);
+    --gold-glow2: rgba(232, 193, 74, 0.12);
+    --bg: #080808;
+    --bg2: #0f0f0f;
+    --bg3: #141414;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: rgba(255, 255, 255, 0.07);
+    --border2: rgba(255, 255, 255, 0.12);
+    --text: #f0ede8;
+    --text2: rgba(240, 237, 232, 0.55);
+    --text3: rgba(240, 237, 232, 0.3);
+    --red: #e05555;
+    --teal: #4ecdc4;
+    --purple: #9b8ef5;
+    --circ: 351.858; /* 2 * PI * 56 */
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body, #root {
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+  }
+}
+
+@layer components {
+  /* ── Scrollbar ── */
+  .custom-scroll::-webkit-scrollbar { width: 4px; }
+  .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+  }
+
+  /* ── Corner brackets ── */
+  .corner-bracket {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+  }
+  .corner-bracket.tl {
+    top: 12px; left: 12px;
+    border-top: 1px solid var(--gold-dim);
+    border-left: 1px solid var(--gold-dim);
+  }
+  .corner-bracket.tr {
+    top: 12px; right: 12px;
+    border-top: 1px solid var(--gold-dim);
+    border-right: 1px solid var(--gold-dim);
+  }
+  .corner-bracket.bl {
+    bottom: 12px; left: 12px;
+    border-bottom: 1px solid var(--gold-dim);
+    border-left: 1px solid var(--gold-dim);
+  }
+  .corner-bracket.br {
+    bottom: 12px; right: 12px;
+    border-bottom: 1px solid var(--gold-dim);
+    border-right: 1px solid var(--gold-dim);
+  }
+
+  /* ── Modal corner brackets (gold, slightly larger) ── */
+  .modal-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+  }
+  .modal-corner.tl { top: -1px; left: -1px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .modal-corner.tr { top: -1px; right: -1px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .modal-corner.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .modal-corner.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+  /* ── Pie SVG arc ── */
+  .pie-arc {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 0 352;
+    transition: stroke-dasharray 1.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* ── Scan line ── */
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    pointer-events: none;
+    top: 0;
+  }
+  .scan-line.scanning {
+    opacity: 0.6;
+    animation: scan 1.8s ease-in-out 3 forwards;
+  }
+  @keyframes scan {
+    0%   { top: 0; opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  /* ── Splash orbit rings ── */
+  .orbit-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 193, 74, 0.25);
+  }
+  .orbit-ring::before {
+    content: '';
+    position: absolute;
+    top: -3px; left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+  }
+  .orbit-ring-inner {
+    position: absolute;
+    inset: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 193, 74, 0.12);
+  }
+
+  /* ── Gold sweep button ── */
+  .btn-sweep {
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-sweep::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: 0;
+  }
+  .btn-sweep:hover::before { transform: translateX(0); }
+  .btn-sweep > * { position: relative; z-index: 1; }
+
+  /* ── Modal scale-fill button ── */
+  .btn-fill {
+    position: relative;
+    overflow: hidden;
+    transition: color 0.35s;
+  }
+  .btn-fill::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: 0;
+  }
+  .btn-fill:hover::before { transform: scaleX(1); }
+  .btn-fill > * { position: relative; z-index: 1; }
+
+  /* ── Predict button shine ── */
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shine 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* ── Grid overlay on hover ── */
+  .grid-hover {
+    background-image:
+      linear-gradient(rgba(232,193,74,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,193,74,0.04) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .group:hover .grid-hover { opacity: 1; }
+
+  /* ── Top gradient line on active card ── */
+  .card-glow-line::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232,193,74,0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .card-active::before { opacity: 1; }
+}
